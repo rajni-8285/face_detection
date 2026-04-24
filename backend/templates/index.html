@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>EduShield - Mood Detection</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color:lightsalmon;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .side-img {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+    }
+
+    .left-img {
+      left: 20px;
+    }
+
+    .right-img {
+      right: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #fff;
+      color: #007BFF;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+ 
+  <img src="{{ url_for('static', filename='images/calm2.jpg') }}"
+  class="side-img left-img" alt="Left Image" width="500" height="600">
+
+  <div class="container">
+    <h1>Welcome to EduShield</h1>
+    <p>Detect your mood and get personalized tips!</p>
+    <a href="{{ url_for('detect') }}">
+      <button>Start Mood Detection</button>
+    </a>
+  </div>
+
+  <img src="{{ url_for('static', filename='images/happy.jpg') }}"
+   class="side-img right-img" alt="Right Image" width="1000" height="600">
+</body>
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edushilded - Mood Detection</title>
+</head>
+<body>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+<script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+<style>
+  body {background:rgb(0, 94, 153);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    min-height:90vh;
+    color:black;
+    font-family:'Times New Roman', Times, serif;
+}
+  #video {width:800px;
+    height:600px;
+    border:4px solid white;
+    border-radius:10px;
+}
+  #status {margin:20px;
+    padding:15px 25px;
+    background:rgba(0,0,0,0.5);
+    border-radius:10px;
+    font-size:1.2rem;
+}
+  button {margin-top:20px;
+    padding:10px 25px;
+    font-size:1rem;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    background:yellow;
+    color:black;
+}
+  button:hover{background:#FFC300;}
+</style>
+</head>
+<body>
+<h1>Mood Detection</h1>
+<video id="video" autoplay muted></video>
+<canvas id="overlay"></canvas>
+<h3 id="status">Loading models...</h3>
+<button onclick="stopDetection()">Stop & Show Result</button>
+
+
+    
+</body>
+</html>

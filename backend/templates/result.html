@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result - EduShield</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="font-family:Arial,sans-serif;
+text-align:center;
+margin:15px; 
+background-color:hsl(210, 59%, 78%);">
+
+  <h1>Your Mood Result</h1>
+  <h2 id="moodText"></h2>
+
+  <div style="width:400px;height:300px;margin:auto;">
+    <canvas id="moodChart"></canvas>
+  </div>
+
+  <div style="margin-top:20px;
+  display:inline-block;
+  padding:15px;
+  font-size:x-large;
+  border-radius:12px;
+  background:#f0f8ff;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+    <h1>Suggestion</h1>
+    <p id="tipText"></p>
+  </div>
+
+  <div style="margin-top:20px;
+  padding:15px;
+  border-radius:12px;
+  background:#fff0f5;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+    <h2>AI Study Suggestions</h2>
+    <ul id="studyList"></ul>
+  </div>
+  
+  <div style="margin-top:40px;
+  padding:15px;
+  border-radius:12px;
+  background:#fff0f5;
+  box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+    <h2>Ask AI</h2> 
+    
+    <input id="userQuery" placeholder="Type your question..."
+    style="padding:8px;width:80%;height:50px;font-size:x-large;border-radius:6px;border:1px solid #ccc;">
+
+    <button onclick="askAI()"
+    style="padding:8px 15px;margin-left:8px;border:none;height:50px;border-radius:6px;background:#4caf50;color:#fff;cursor:pointer;">
+      Search
+    </button>
+
+    <div id="responseBox"
+    style="margin-top:15px;text-align:left;padding:10px;background:#f9f9f9;border-radius:8px;box-shadow:inset 0 2px 5px rgba(0,0,0,0.1);">
+    </div>
+  </div>
+
+<script>
+
+const mood = localStorage.getItem("mood") || "neutral";
+let expressions = JSON.parse(localStorage.getItem("expressions") || '{}');
+
+if (!expressions || Object.keys(expressions).length===0) {
+  expressions={happy:0,sad:0,angry:0,neutral:1};
+}
+
+document.getElementById("moodText").innerText="Detected Mood: "+mood;
+
+
+new Chart(document.getElementById('moodChart'),{
+  type:'pie',
+  data:{
+    labels:Object.keys(expressions),
+    datasets:[{
+      data:Object.values(expressions),
+      backgroundColor:['#FF5733','#33B5FF','#FFD433','#9C33FF']
+    }]
+  }
+});
+
+
+const tips={
+  happy:"You’re cheerful! Try doing a revision session today.",
+  sad:"Take a short break, listen to music, then continue studying.",
+  angry:"Calm yourself with deep breaths. Try easy topics first.",
+  neutral:"Stay consistent. Explore something new in your syllabus."
+};
+
+document.getElementById("tipText").innerText =
+  tips[mood] || "Stay strong, keep going!";
+
+
+fetch("/ask", {   
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({
+    query: `Give 5 short study tips for a student who is feeling ${mood}. Keep it simple.`
+  })
+})
+.then(res=>res.json())
+.then(data=>{
+  const list=document.getElementById("studyList");
+  list.innerHTML="";
+
+  const lines = data.answer.split("\n");
+
+  lines.forEach(item=>{
+    if(item.trim()!==""){
+      const li=document.createElement("li");
+      li.innerText=item.replace(/^\d+\.\s*/,"");
+      list.appendChild(li);
+    }
+  });
+})
+.catch(()=>{
+  document.getElementById("studyList").innerHTML="<li>Error loading suggestions</li>";
+});
+
+
+function askAI(){
+  const query = document.getElementById("userQuery").value;
+
+  fetch("/ask",{
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({query})
+  })
+  .then(res=>res.json())
+  .then(d=>{
+    document.getElementById("responseBox").innerText = d.answer;
+  })
+  .catch(()=>{
+    document.getElementById("responseBox").innerText = "Error fetching data!";
+  });
+}
+
+</script>
+
+</body>
+</html>
