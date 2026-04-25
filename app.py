@@ -5,16 +5,18 @@ from groq import Groq
 import os
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, 
+            template_folder="backend/templates",
+            static_folder="backend/static")
 CORS(app)
 
 
 api_key = os.getenv("GROQ_API_KEY")
-if not api_key:
-    print("WARNING: GROQ_API_KEY environment variable not found!")
-else:
-    print("API KEY loaded successfully")
 
+if not api_key:
+    raise ValueError("❌ GROQ_API_KEY environment variable is missing!")
+
+print("✅ API KEY loaded successfully")
 
 client = Groq(api_key=api_key)
 
